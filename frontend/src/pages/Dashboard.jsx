@@ -28,8 +28,13 @@ export default function Dashboard() {
       console.log("User ID:", userId);
 
       const response = await API.get(
-        `transactions.php?user_id=${userId}`
-      );
+  `transactions.php?user_id=${user?.id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
       console.log("API RESPONSE:", response.data);
 
@@ -118,6 +123,7 @@ export default function Dashboard() {
           className="mt-20 flex items-center gap-3 bg-red-600 px-5 py-3 rounded-xl"
         >
           <FaSignOutAlt />
+
           Logout
         </button>
 

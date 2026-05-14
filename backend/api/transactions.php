@@ -4,6 +4,15 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json");
 
 include("../config/database.php");
+include("../config/cors.php");
+
+include("../config/database.php");
+
+require "../middleware/AuthMiddleware.php";
+
+$auth = new AuthMiddleware();
+
+$user = $auth->verifyToken();
 
 if (!isset($_GET['user_id'])) {
     echo json_encode([]);
